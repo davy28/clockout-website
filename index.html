@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLOCKOUT Skin Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a playful brand site with clinical product facts underneath
+   IDEA The Skin Office: a tiny clay office on your vanity; products are staff with ID cards, you plan their shifts
+   PICTURE a soft-clay desk scene with all five characters, lit for the morning or night shift
+   COLOUR cream ground, deep plum ink, peach / butter / mint / lilac fields, one per character
+   TYPE Fredoka (rounded, clay-like) + Nunito Sans
+   LAYOUT title and shift switch across the top, scene full width beneath; phone stacks title, scene, controls */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf4e8,#1c1220);--ink:light-dark(#3d1f3d,#f6ecf2);--soft:light-dark(#6e4d68,#cdb8c8);
+--card:light-dark(#fffaf2,#2a1c2f);--line:light-dark(#e8d9c4,#46324c);
+--plum:#3d1f3d;--peach:#f7c3a8;--butter:#f8e08e;--mint:#bfe6d0;--lilac:#cfc2ee;--cream:#f3ead8;
+--wall:light-dark(#f6e6d2,#2b1d31);--desk:light-dark(#e9c9a3,#4a3346)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6.4vw,76px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #b05a8a;outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--soft);max-width:60ch}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.logo{font-family:Fredoka,sans-serif;font-weight:700;font-size:24px;letter-spacing:.02em;text-decoration:none;margin-right:auto}
+.logo i{font-style:normal;display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--butter);box-shadow:inset -2px -2px 0 #e2b94c;margin-left:2px}
+nav a:not(.logo){text-decoration:none;font-weight:600;padding:8px 2px}
+nav a:not(.logo):hover{text-decoration:underline}
+.hero .top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.hero .top>div:first-child{flex:1 1 420px}
+.hero .lede{margin-top:14px}
+.shift{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.clock{font-family:Fredoka,sans-serif;font-size:15px;color:var(--soft)}
+.clock b{font-size:28px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:800}
+.seg button[aria-pressed=true]{background:var(--plum);color:#fff6ea}
+.scene{margin-top:26px;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:var(--wall);aspect-ratio:1000/430;position:relative}
+.scene svg{display:block;width:100%;height:100%}
+.ch{transition:opacity .5s;cursor:pointer}
+.ch.off{opacity:.28}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.ch.on{animation:bob 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ch.on{animation:none}html{scroll-behavior:auto}}
+.night-only{opacity:0;transition:opacity .6s}.isnight .night-only{opacity:1}.isnight .day-only{opacity:0}.day-only{transition:opacity .6s}
+.roster{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.roster button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 6px;min-height:52px;text-align:center;line-height:1.2}
+.roster button b{display:block;font-family:Fredoka,sans-serif;font-size:17px;font-weight:600}
+.roster button span{font-size:13px;color:var(--soft)}
+.roster button.off{opacity:.45}
+.handover{margin-top:14px;font-weight:600}
+.handover span{white-space:nowrap}
+.team{background:var(--card);border-block:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
+.ids{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.id{border:0;border-radius:20px;padding:0 0 14px;text-align:left;background:var(--c);color:var(--plum);overflow:hidden;position:relative;transition:transform .2s}
+.id:hover{transform:translateY(-3px)}
+.id[aria-pressed=true]{box-shadow:0 0 0 3px var(--plum)}
+.id .lan{display:block;height:14px;background:var(--plum);opacity:.9}
+.id .hole{position:absolute;top:22px;left:50%;width:34px;height:8px;margin-left:-17px;border-radius:8px;background:color-mix(in srgb,var(--plum) 35%,transparent)}
+.id svg{display:block;width:62%;margin:30px auto 6px;height:auto}
+.id b,.id small{display:block;padding:0 14px}
+.id b{font-family:Fredoka,sans-serif;font-size:21px;font-weight:600}
+.id small{font-size:13px;line-height:1.3}
+.detail{margin-top:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:28px;align-items:stretch;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px)}
+.portrait{position:relative;border-radius:20px;background:var(--c);display:grid;place-items:center;padding:24px 18px;min-height:240px}
+.portrait img{display:block;max-height:340px;max-width:78%;width:auto;height:auto;filter:drop-shadow(0 14px 14px rgba(61,31,61,.22))}
+.portrait .badge{position:absolute;left:12px;bottom:10px;width:clamp(56px,22%,84px)}
+.portrait .badge svg{width:100%;height:auto;display:block}
+.portrait .cap{position:absolute;right:14px;top:12px;font-size:13px;font-weight:800;color:var(--plum);opacity:.7}
+.detail .role{color:var(--soft);font-weight:600;margin:6px 0 10px}
+.detail .line{font-size:19px;font-family:Fredoka,sans-serif;font-weight:500;margin-bottom:16px}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th{text-align:left;width:8.5em;font-weight:800;vertical-align:top;padding:9px 10px 9px 0;border-top:1px solid var(--line)}
+.spec td{padding:9px 0;border-top:1px solid var(--line)}
+.price{font-family:Fredoka,sans-serif;font-size:26px;font-weight:600;white-space:nowrap}
+.planner .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend{font-weight:800;margin-bottom:8px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.chips input:checked+span{background:var(--plum);border-color:var(--plum);color:#fff6ea}
+.chips input:focus-visible+span{outline:3px solid #b05a8a;outline-offset:2px}
+.result{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px)}
+.result h3{margin-bottom:4px}
+.sh{margin-top:16px}
+.sh h4{margin:0 0 8px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.sh h4 i{width:14px;height:14px;border-radius:50%;background:var(--butter)}
+.sh.pm h4 i{background:var(--lilac)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:6px 10px 6px 6px;border-radius:14px;background:var(--c)}
+.steps li,.steps li small{color:var(--plum)}
+.steps svg{width:44px;height:44px}
+.steps small{display:block;font-size:13px;line-height:1.3}
+.steps .n{font-weight:800;font-size:13px;white-space:nowrap}
+.note{margin-top:14px;font-size:14px;color:var(--soft);padding:10px 12px;border-radius:12px;border:1px dashed var(--line)}
+.total{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.btn{border:0;border-radius:999px;background:var(--plum);color:#fff6ea;font-weight:800;padding:12px 22px;min-height:44px}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.sets{background:var(--plum);color:#fff6ea}
+.sets .lede{color:#e9d6e4}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.set{border-radius:24px;padding:clamp(18px,3vw,30px);background:#4e2c4e;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start}
+.set .minis{grid-column:1/-1;display:flex;gap:4px;margin:6px 0 10px}
+.set .minis svg{width:20%;max-width:72px;height:auto}
+.set p{color:#e9d6e4}
+.set .lineup{grid-column:1/-1;width:100%;height:auto;margin:6px 0 4px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.set .price{color:#fff6ea}
+.set .save{grid-column:1/-1;font-weight:800;color:var(--butter)}
+.hiring .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.posts{display:grid;gap:10px;margin-top:20px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.post b{display:block;font-size:13px;color:var(--soft)}
+form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px)}
+label.f{display:block;font-weight:800;margin:14px 0 6px}
+input[type=email],select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.ok{margin-top:12px;font-weight:600}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
+@media(max-width:900px){.ids{grid-template-columns:repeat(3,minmax(0,1fr))}.planner .grid,.hiring .grid{grid-template-columns:minmax(0,1fr)}.result{position:static}}
+@media(max-width:600px){.detail{grid-template-columns:minmax(0,1fr)}.ids{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}.roster button span{display:none}.scene{border-radius:20px}.portrait{min-height:200px}nav .links{width:100%;display:flex;gap:18px;overflow-x:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <radialGradient id="gB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffdf8"/><stop offset=".7" stop-color="#f1e6d2"/><stop offset="1" stop-color="#d9c8ad"/></radialGradient>
+  <radialGradient id="gN" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffe3d3"/><stop offset=".65" stop-color="#f7bea0"/><stop offset="1" stop-color="#df9877"/></radialGradient>
+  <radialGradient id="gH" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#e9fff3"/><stop offset=".65" stop-color="#b6e3c9"/><stop offset="1" stop-color="#86c3a2"/></radialGradient>
+  <radialGradient id="gS" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff6c9"/><stop offset=".65" stop-color="#f8dc80"/><stop offset="1" stop-color="#e2b74c"/></radialGradient>
+  <radialGradient id="gR" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#f1ebff"/><stop offset=".65" stop-color="#cbbcec"/><stop offset="1" stop-color="#a593d4"/></radialGradient>
+  <radialGradient id="beam" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></radialGradient>
+  <g id="face"><ellipse cx="41" cy="74" rx="3.6" ry="4.6" fill="#3d1f3d"/><ellipse cx="59" cy="74" rx="3.6" ry="4.6" fill="#3d1f3d"/><circle cx="42.2" cy="72.4" r="1.2" fill="#fff"/><circle cx="60.2" cy="72.4" r="1.2" fill="#fff"/><ellipse cx="33" cy="83" rx="5" ry="3" fill="#f08a8a" opacity=".45"/><ellipse cx="67" cy="83" rx="5" ry="3" fill="#f08a8a" opacity=".45"/><path d="M45 83q5 5 10 0" fill="none" stroke="#3d1f3d" stroke-width="2.4" stroke-linecap="round"/></g>
+  <g id="c-bubs"><ellipse cx="50" cy="116" rx="34" ry="5" fill="#3d1f3d" opacity=".14"/><g class="bodyg"><g fill="url(#gB)"><circle cx="28" cy="80" r="22"/><circle cx="72" cy="80" r="22"/><circle cx="36" cy="54" r="19"/><circle cx="64" cy="52" r="21"/><circle cx="50" cy="40" r="16"/><ellipse cx="50" cy="88" rx="34" ry="26"/></g><circle cx="84" cy="34" r="5" fill="none" stroke="#c9b48f" stroke-width="2"/><circle cx="16" cy="40" r="3.5" fill="none" stroke="#c9b48f" stroke-width="2"/><use href="#face"/></g></g>
+  <g id="c-nia"><ellipse cx="50" cy="116" rx="30" ry="5" fill="#3d1f3d" opacity=".14"/><g class="bodyg"><rect x="24" y="42" width="52" height="72" rx="22" fill="url(#gN)"/><rect x="38" y="24" width="24" height="22" rx="7" fill="#5a2f55"/><ellipse cx="50" cy="20" rx="10" ry="9" fill="#5a2f55"/><path d="M30 60q0-12 10-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><use href="#face"/><g fill="none" stroke="#3d1f3d" stroke-width="2.2"><circle cx="41" cy="74" r="8"/><circle cx="59" cy="74" r="8"/><path d="M49 73h2"/></g></g></g>
+  <g id="c-hyla"><ellipse cx="50" cy="116" rx="32" ry="5" fill="#3d1f3d" opacity=".14"/><g class="bodyg"><path d="M50 14C62 42 86 58 86 82a36 33 0 0 1-72 0C14 58 38 42 50 14Z" fill="url(#gH)"/><path d="M32 70q2-14 12-22" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".75"/><use href="#face"/></g></g>
+  <g id="c-sol"><ellipse cx="50" cy="116" rx="32" ry="5" fill="#3d1f3d" opacity=".14"/><g class="bodyg"><g fill="#efc554">
+   <circle cx="50" cy="28" r="6"/><circle cx="78" cy="40" r="6"/><circle cx="90" cy="70" r="6"/><circle cx="80" cy="100" r="6"/><circle cx="20" cy="100" r="6"/><circle cx="10" cy="70" r="6"/><circle cx="22" cy="40" r="6"/></g>
+   <circle cx="50" cy="74" r="35" fill="url(#gS)"/><path d="M24 56q26-22 52 0v4H24Z" fill="#3d1f3d"/><path d="M20 60h46" stroke="#3d1f3d" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="51" r="3.4" fill="#f8e08e"/><use href="#face"/></g></g>
+  <g id="c-reti"><ellipse cx="50" cy="116" rx="30" ry="5" fill="#3d1f3d" opacity=".14"/><g class="bodyg"><rect x="22" y="34" width="56" height="80" rx="28" fill="url(#gR)"/><path d="M22 58q28-10 56 0" stroke="#3d1f3d" stroke-width="5" fill="none"/><circle cx="50" cy="53" r="7" fill="#f8e08e" stroke="#3d1f3d" stroke-width="2.5"/><g fill="none" stroke="#3d1f3d" stroke-width="2.6" stroke-linecap="round"><path d="M36 74q5 4 10 0"/><path d="M54 74q5 4 10 0"/><path d="M46 86q4 3 8 0"/></g><ellipse cx="33" cy="84" rx="5" ry="3" fill="#f08a8a" opacity=".45"/><ellipse cx="67" cy="84" rx="5" ry="3" fill="#f08a8a" opacity=".45"/></g></g>
+ </defs>
+</svg>
+
+<nav><div class="wrap"><a class="logo" href="#top">CLOCKOUT<i></i></a><div class="links"><a href="#team">Meet the team</a> <a href="#planner">Shift planner</a> <a href="#sets">Sets</a> <a href="#hiring">Waitlist</a></div></div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+ <div class="top">
+  <div>
+   <h1>Clock out. Glow on.</h1>
+   <p class="lede">Skincare for long days in 18°C aircon and commutes in the heat. Every product is a member of staff at The Skin Office, a tiny clay office on your vanity. You're the CEO.</p>
+  </div>
+  <div class="shift">
+   <div class="clock">Your time <b id="now">--:--</b></div>
+   <div class="seg" role="group" aria-label="Choose shift"><button id="am" aria-pressed="true">Morning shift</button><button id="pm" aria-pressed="false">Night shift</button></div>
+  </div>
+ </div>
+ <div class="scene" id="scene">
+  <svg viewBox="0 0 1000 430" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The Skin Office: Bubbly, Peachy, Dewy, Shady and Snooze standing on a vanity desk">
+   <rect width="1000" height="430" fill="var(--wall)"/>
+   <g transform="translate(70 40)">
+    <rect width="240" height="170" rx="22" fill="#fff" opacity=".7"/>
+    <rect x="12" y="12" width="216" height="146" rx="14" fill="#bfe3f0" class="day-only"/>
+    <rect x="12" y="12" width="216" height="146" rx="14" fill="#2c2350" class="night-only"/>
+    <g class="day-only"><circle cx="170" cy="60" r="24" fill="#f8e08e"/><path d="M28 140q20-50 50-20 20-40 50 0 20-30 40 0 25-20 46 10v28H28Z" fill="#9dc7b0"/><rect x="60" y="88" width="26" height="70" fill="#d9cfe0"/><rect x="96" y="70" width="30" height="88" fill="#e7dcea"/><rect x="138" y="96" width="22" height="62" fill="#d9cfe0"/></g>
+    <g class="night-only"><circle cx="168" cy="54" r="20" fill="#f6ecc2"/><circle cx="178" cy="48" r="18" fill="#2c2350"/><g fill="#fff6ea"><circle cx="50" cy="40" r="2"/><circle cx="96" cy="58" r="1.6"/><circle cx="130" cy="34" r="2"/><circle cx="200" cy="110" r="1.6"/></g><rect x="60" y="88" width="26" height="70" fill="#463a6e"/><rect x="96" y="70" width="30" height="88" fill="#3d3263"/><rect x="138" y="96" width="22" height="62" fill="#463a6e"/><g fill="#f8e08e"><rect x="66" y="98" width="5" height="6"/><rect x="104" y="84" width="5" height="6"/><rect x="114" y="104" width="5" height="6"/><rect x="144" y="110" width="5" height="6"/></g></g>
+    <path d="M120 12v146M12 85h216" stroke="#fff" stroke-width="6" opacity=".8"/>
+   </g>
+   <g transform="translate(760 34)">
+    <rect width="170" height="120" rx="20" fill="#3d1f3d"/>
+    <rect x="14" y="14" width="142" height="54" rx="10" fill="#1d0f1d"/>
+    <text id="sceneTime" x="85" y="52" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="30" fill="#f8e08e">08:00</text>
+    <rect x="30" y="80" width="110" height="26" rx="8" fill="#5a3a5a"/><rect x="44" y="86" width="82" height="14" rx="4" fill="#1d0f1d"/>
+    <text x="85" y="140" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="var(--soft)">Punch clock</text>
+   </g>
+   <rect y="318" width="1000" height="112" fill="var(--desk)"/>
+   <rect y="318" width="1000" height="10" fill="#fff" opacity=".25"/>
+   <g class="night-only"><path d="M770 205 L1000 120 L1000 330 Z" fill="url(#beam)"/><rect width="1000" height="430" fill="#1a1030" opacity=".22"/></g>
+   <g id="cast"></g>
+  </svg>
+ </div>
+ <div class="roster" id="roster"></div>
+ <p class="handover" id="handover"></p>
+</div></header>
+
+<section class="band team" id="team"><div class="wrap">
+ <div class="head"><h2>Meet the team</h2><p class="lede">Cute outside, clinical inside. Tap a staff ID card to read their job description.</p></div>
+ <div class="ids" id="ids"></div>
+ <article class="detail" id="detail" aria-live="polite"></article>
+</div></section>
+
+<section class="band planner" id="planner"><div class="wrap">
+ <div class="head"><h2>Plan your shift routine</h2><p class="lede">Four questions, then we roster your morning and night shifts.</p></div>
+ <div class="grid">
+  <form id="quiz" onsubmit="return false" style="background:none;border:0;padding:0">
+   <fieldset><legend>Your skin by 4pm is usually…</legend><div class="chips" data-q="skin"></div></fieldset>
+   <fieldset><legend>What do you want to fix first?</legend><div class="chips" data-q="goal"></div></fieldset>
+   <fieldset><legend>Retinol so far</legend><div class="chips" data-q="ret"></div></fieldset>
+   <fieldset><legend>How much routine can you handle?</legend><div class="chips" data-q="size"></div></fieldset>
+   <button type="button" class="btn ghost" id="reset">Start over</button>
+  </form>
+  <div class="result" id="result" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section class="band sets" id="sets"><div class="wrap">
+ <div class="head"><h2>Hire the whole team, or an intern first</h2><p class="lede">Proposed launch prices in ringgit.</p></div>
+ <div class="cards">
+  <div class="set"><div><h3>Full Shift Set</h3><p>All five full sizes in a filing-drawer box, with a routine card inside.</p></div><span class="price">RM199</span><img class="lineup" src="img/lineup.webp" alt="3D mockup of all five CLOCKOUT products in a row" width="972" height="570"><p class="save" id="save"></p></div>
+  <div class="set"><div><h3>Intern Kit</h3><p>Four minis (cleanser, serum, gel-cream, SPF) in a pencil-case pouch, plus a staff keychain and a 7-day routine card.</p></div><span class="price">RM29</span><div class="minis" id="m2"></div><p class="save">A low-risk first week on the job</p></div>
+ </div>
+</div></section>
+
+<section class="band hiring" id="hiring"><div class="wrap grid">
+ <div>
+  <h2>The Skin Office is hiring</h2>
+  <p class="lede" style="margin-top:12px">Five positions open. Offer letters go out in May 2027.</p>
+  <div class="posts">
+   <div class="post"><b>Now interviewing</b>Head of Brightening. Strengths: organised, wears glasses, 5% niacinamide. Weakness: hates dull Mondays.</div>
+   <div class="post"><b>Now interviewing</b>Hydration Intern. Runs to the rescue every time the office aircon dries everyone out.</div>
+   <div class="post"><b>Now interviewing</b>Night Shift Lead. Sleepy-eyed, has a headlamp, does the renewal work so you don't do overtime.</div>
+  </div>
+ </div>
+ <form id="wl">
+  <h3>Join the waitlist</h3>
+  <p style="margin-top:8px;color:var(--soft)">Get first-day pricing and a free staff keychain.</p>
+  <label class="f" for="em">Work email (or any email)</label>
+  <input type="email" id="em" required placeholder="aisyah@example.com" autocomplete="email">
+  <label class="f" for="fav">Who would you hire first?</label>
+  <select id="fav"></select>
+  <div class="row"><button class="btn" type="submit">Send my application</button></div>
+  <p class="ok" id="ok" hidden></p>
+ </form>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <p><b>CLOCKOUT</b> · The Skin Office · Malaysia, launching May 2027</p>
+ <p>Concept preview. Prices are proposed. Formulas and claims are pending OEM, NPRA notification and testing.</p>
+</div></footer>
+
+<script>
+{
+const T=[
+ {id:'bubs',name:'Bubbly',role:'Facilities, cleaning crew',prod:'Log Off Amino Gentle Cleanser',short:'Cleanser',size:'100 ml',rm:39,c:'var(--cream)',x:110,
+  line:"Logs off the day's sunscreen, sweat and makeup. Leaves skin soft, not squeaky.",bio:'A foamy cloud who clears the desk at the end of the day. Gentle, a bit fussy about pH.',
+  act:'Amino-acid surfactants, centella, pH about 5.5',does:'Gently cleanses, removes sunscreen and light makeup, leaves skin feeling soft, not tight',for:'All skin types',use:'AM + PM. Massage on wet skin, rinse.',pack:'Soft tube or pump, cream',am:1,pm:1},
+ {id:'nia',name:'Peachy',role:'Head of Brightening',prod:'Morning Shift Brightening Serum',short:'Serum',size:'30 ml',rm:55,c:'var(--peach)',x:300,
+  line:'5% niacinamide + 2% tranexamic acid for a visibly more even tone.',bio:'Pearl-toned, organised, wears glasses. Hates dark spots the way managers hate unanswered emails.',
+  act:'Niacinamide 5%, tranexamic acid 2%, alpha-arbutin 1%',does:'Visibly evens tone, reduces the look of dullness and dark spots',for:'Normal, oily, combination. Not for very reactive skin.',use:'AM + PM, 2 to 3 drops after cleansing. SPF by day.',pack:'Frosted dropper bottle, peach',am:2,pm:2},
+ {id:'hyla',name:'Dewy',role:'Hydration Intern',prod:'Aircon Rescue Barrier Gel-Cream',short:'Gel-cream',size:'50 g',rm:49,c:'var(--mint)',x:500,
+  line:'8 hours in 18°C aircon? Dewy brings the water back.',bio:'A water droplet who runs to the rescue every time the office aircon dries everyone out.',
+  act:'Ceramide complex, multi-weight hyaluronic acid, panthenol',does:'Hydrates and helps support the skin barrier. A light gel for humid weather.',for:'All, especially dehydrated-but-oily skin',use:'AM + PM, after serum.',pack:'Airless jar, mint',am:3,pm:3},
+ {id:'sol',name:'Shady',role:'Security',prod:'Commute Shield Daily Sunscreen SPF50+ PA++++',short:'SPF50+',size:'50 ml',rm:45,c:'var(--butter)',x:700,
+  line:'On guard from the LRT platform to the office door. No white cast.',bio:'Round, sunny, on duty from 8am. Stops UV at the door and leaves no white cast behind.',
+  act:'ASEAN-approved UV filters (final list from the OEM)',does:'Helps protect from UVA and UVB, no white cast, sits under makeup',for:'All skin types',use:'Last AM step, 2 finger-lengths. Reapply every 2 hours outdoors.',pack:'Squeeze tube, butter',am:4,pm:0},
+ {id:'reti',name:'Snooze',role:'Night Shift Lead',prod:'Overtime Night Renewal Serum',short:'Retinol',size:'30 ml',rm:65,c:'var(--lilac)',x:890,
+  line:"Your first retinol. Snooze does the night shift so you don't have to.",bio:"Sleepy-eyed with a headlamp. Does the renewal work while you sleep, so you don't do overtime.",
+  act:'Encapsulated retinol about 0.1%, peptides',does:'Visibly smooths texture and the look of fine lines',for:'Retinol beginners. Not during pregnancy or breastfeeding.',use:'PM only, 2 to 3 nights a week at first. SPF the next day.',pack:'Opaque airless pump, lilac',am:0,pm:2}
+];
+const by=Object.fromEntries(T.map(t=>[t.id,t]));
+const ico=(id,w)=>`<svg viewBox="0 0 100 122" ${w?`width="${w}"`:''} aria-hidden="true"><use href="#c-${id}"/></svg>`;
+const $=s=>document.querySelector(s);
+let shift='am';
+
+/* scene and roster */
+$('#cast').innerHTML=T.map((t,i)=>`<g transform="translate(${t.x-85} 120) scale(1.7)"><g class="ch" data-id="${t.id}" style="animation-delay:${-i*.5}s"><use href="#c-${t.id}"/></g></g>`).join('');
+$('#roster').innerHTML=T.map(t=>`<button data-id="${t.id}"><b>${t.name}</b><span>${t.short}</span></button>`).join('');
+const shiftOrder=s=>T.filter(t=>t[s]).sort((a,b)=>a[s]-b[s]);
+function setShift(s){
+ shift=s;
+ $('#am').setAttribute('aria-pressed',s==='am');$('#pm').setAttribute('aria-pressed',s==='pm');
+ $('#scene').classList.toggle('isnight',s==='pm');
+ $('#sceneTime').textContent=s==='am'?'08:00':'22:30';
+ document.querySelectorAll('.ch,#roster button').forEach(e=>{const on=!!by[e.dataset.id][s];e.classList.toggle('off',!on);e.classList.toggle('on',on)});
+ const list=shiftOrder(s);
+ $('#handover').innerHTML=(s==='am'?'Morning shift handover: ':'Night shift handover: ')+list.map(t=>`<span>${t.name} (${t.short})</span>`).join(' → ')+(s==='pm'?'. Peachy and Snooze take turns, never the same night.':'.');
+}
+$('#am').onclick=()=>setShift('am');$('#pm').onclick=()=>setShift('pm');
+const h=new Date().getHours();setShift(h>=6&&h<18?'am':'pm');
+const tick=()=>{$('#now').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,15000);
+
+/* team */
+$('#ids').innerHTML=T.map(t=>`<button class="id" data-id="${t.id}" style="--c:${t.c}" aria-pressed="false"><span class="lan"></span><span class="hole"></span>${ico(t.id)}<b>${t.name}</b><small>${t.role}</small></button>`).join('');
+function show(id,scroll){
+ const t=by[id];
+ document.querySelectorAll('.id').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ $('#detail').style.setProperty('--c',t.c);
+ $('#detail').innerHTML=`<div class="portrait"><img src="img/${t.id}.webp" alt="3D mockup of the ${t.prod} pack"><span class="badge">${ico(t.id)}</span><span class="cap">3D mockup</span></div><div>
+  <h3 style="font-size:clamp(26px,3vw,34px)">${t.prod}</h3>
+  <p class="role">${t.name} · ${t.role}</p>
+  <p class="line">“${t.line}”</p>
+  <p style="margin-bottom:14px;color:var(--soft)">${t.bio}</p>
+  <table class="spec"><tbody>
+   <tr><th>Key actives</th><td>${t.act}</td></tr>
+   <tr><th>Does</th><td>${t.does}</td></tr>
+   <tr><th>For</th><td>${t.for}</td></tr>
+   <tr><th>Shift</th><td>${t.use}</td></tr>
+   <tr><th>Pack</th><td>${t.pack}, in a staff ID card box</td></tr>
+   <tr><th>Size and price</th><td><span class="price">RM${t.rm}</span> · ${t.size}</td></tr>
+  </tbody></table>
+  <p style="margin-top:12px;font-size:14px;color:var(--soft)">Patch test on a small area first. Stop use if irritation occurs.</p></div>`;
+ if(scroll)$('#team').scrollIntoView();
+}
+document.querySelectorAll('.id').forEach(b=>b.onclick=()=>show(b.dataset.id));
+document.querySelectorAll('.ch,#roster button').forEach(e=>e.addEventListener('click',()=>show(e.dataset.id,true)));
+show('nia');
+
+/* planner */
+const Q={
+ skin:[['oily','Shiny'],['combo','Shiny T-zone, tight cheeks'],['dry','Tight and dry'],['reactive','Red or easily irritated']],
+ goal:[['tone','Dull, uneven tone'],['hydra','Aircon dryness'],['lines','Texture, first fine lines'],['basics','Just the basics']],
+ ret:[['new','Never tried'],['some','Used it before'],['preg','Pregnant or breastfeeding']],
+ size:[['lean','3 steps, I\'m tired'],['full','Full routine']]
+};
+const D={skin:'combo',goal:'tone',ret:'new',size:'full'};
+let A={...D};
+document.querySelectorAll('.chips').forEach(c=>{const q=c.dataset.q;c.innerHTML=Q[q].map(([v,l])=>`<label><input type="radio" name="${q}" id="${q}-${v}" value="${v}"><span>${l}</span></label>`).join('');
+ c.addEventListener('change',e=>{A[q]=e.target.value;plan()})});
+function sync(){for(const q in A){const i=document.getElementById(q+'-'+A[q]);if(i)i.checked=true}}
+function plan(){
+ const noNia=A.skin==='reactive',noReti=A.ret==='preg';
+ const wantNia=!noNia&&(A.goal==='tone'||A.size==='full');
+ const wantReti=!noReti&&(A.goal==='lines'||(A.size==='full'&&A.goal!=='hydra'&&A.skin!=='reactive'));
+ let am=['bubs'],pm=['bubs'];
+ if(wantNia&&!(A.size==='lean'&&A.goal!=='tone'))am.push('nia');
+ am.push('hyla','sol');
+ if(wantReti)pm.push('reti');else if(wantNia)pm.push('nia');
+ pm.push('hyla');
+ if(A.size==='lean'){am=am.filter(x=>x!=='hyla'||A.goal==='hydra'||A.skin==='dry');if(am.length>3)am=am.filter(x=>x!=='hyla')}
+ const notes=[];
+ if(wantReti&&wantNia)notes.push('Peachy works mornings and covers the nights Snooze is off.');
+ if(wantReti)notes.push('Start Snooze 2 to 3 nights a week and never skip Shady the next morning.');
+ if(noNia)notes.push('Peachy is not for very reactive skin, so she sits this one out. Patch test everything first.');
+ if(noReti)notes.push('Snooze stays off the roster during pregnancy and breastfeeding.');
+ if(A.goal==='hydra')notes.push('Dewy works both shifts. Keep her at your desk for the 3pm aircon slump.');
+ const team=[...new Set([...am,...pm])];
+ const sum=team.reduce((s,id)=>s+by[id].rm,0);
+ const set=team.length===5?`All five are on your roster, so the Full Shift Set at RM199 saves RM${sum-199}.`:'Not sure yet? The Intern Kit (RM29) has four minis for a first week.';
+ const li=(id,i)=>{const t=by[id];return `<li style="--c:${t.c}">${ico(id)}<div><b>${t.name}</b> · ${t.short}<small>${t.prod}</small></div><span class="n">Step ${i+1}</span></li>`};
+ $('#result').innerHTML=`<h3>Your shift roster</h3><p style="color:var(--soft)">${team.length} staff, ${am.length} steps in the morning and ${pm.length} at night.</p>
+  <div class="sh"><h4><i></i>Morning shift</h4><ol class="steps">${am.map(li).join('')}</ol></div>
+  <div class="sh pm"><h4><i></i>Night shift</h4><ol class="steps">${pm.map(li).join('')}</ol></div>
+  ${notes.length?`<div class="note">${notes.join(' ')}</div>`:''}
+  <div class="total"><b>Hiring cost</b><span class="price">RM${sum}</span></div>
+  <p style="margin-top:6px">${set}</p>
+  <div class="row"><button class="btn" id="copy" type="button">Copy my roster</button><span id="cp" style="font-size:14px;color:var(--soft)"></span></div>`;
+ $('#copy').onclick=async()=>{const txt=`My CLOCKOUT shift roster\nMorning: ${am.map(i=>by[i].name+' ('+by[i].short+')').join(' > ')}\nNight: ${pm.map(i=>by[i].name+' ('+by[i].short+')').join(' > ')}\nTotal: RM${sum}`;
+  try{await navigator.clipboard.writeText(txt);$('#cp').textContent='Copied.'}catch(e){$('#cp').textContent='Copy was blocked here.'}};
+ try{localStorage.setItem('clockout-quiz',JSON.stringify(A))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem('clockout-quiz')||'null');if(s)A={...D,...s}}catch(e){}
+sync();plan();
+$('#reset').onclick=()=>{A={...D};sync();plan()};
+
+/* sets */
+$('#m2').innerHTML=['bubs','nia','hyla','sol'].map(id=>ico(id)).join('');
+const full=T.reduce((s,t)=>s+t.rm,0);
+$('#save').textContent=`Saves RM${full-199} against buying all five (RM${full})`;
+
+/* waitlist */
+$('#fav').innerHTML=T.map(t=>`<option value="${t.id}">${t.name}, ${t.role}</option>`).join('');
+$('#wl').addEventListener('submit',e=>{e.preventDefault();const t=by[$('#fav').value];const ok=$('#ok');ok.hidden=false;
+ ok.textContent=`Application received in this preview. ${t.name} will be expecting you. The real waitlist opens with the store, so nothing has been sent yet.`});
+}
+</script>
+</body>
+</html>
