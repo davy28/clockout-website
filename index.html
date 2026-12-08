@@ -72,18 +72,30 @@ nav a:not(.logo):hover{text-decoration:underline}
 .handover span{white-space:nowrap}
 .team{background:var(--card);border-block:1px solid var(--line)}
 .head{display:flex;flex-wrap:wrap;gap:8px 30px;align-items:flex-end;justify-content:space-between;margin-bottom:26px}
-.ids{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.id{border:0;border-radius:20px;padding:0 0 14px;text-align:left;background:var(--c);color:var(--plum);overflow:hidden;position:relative;transition:transform .2s}
-.id:hover{transform:translateY(-3px)}
-.id[aria-pressed=true]{box-shadow:0 0 0 3px var(--plum)}
-.id .lan{display:block;height:14px;background:var(--plum);opacity:.9}
-.id .hole{position:absolute;top:22px;left:50%;width:34px;height:8px;margin-left:-17px;border-radius:8px;background:color-mix(in srgb,var(--plum) 35%,transparent)}
-.id svg{display:block;width:62%;margin:30px auto 6px;height:auto}
-.id b,.id small{display:block;padding:0 14px}
-.id b{font-family:Fredoka,sans-serif;font-size:21px;font-weight:600}
-.id small{font-size:13px;line-height:1.3}
+.teamgrid{display:grid;grid-template-columns:minmax(300px,360px) minmax(0,1fr);gap:24px;align-items:start}
+.ids{display:grid;gap:14px}
+.id{position:relative;display:grid;grid-template-rows:auto 1fr auto;width:100%;border:0;padding:0;text-align:left;border-radius:16px;background:#fffdf8;color:var(--plum);overflow:hidden;box-shadow:0 1px 0 rgba(61,31,61,.08),0 6px 14px -8px rgba(61,31,61,.35);transition:transform .2s,box-shadow .2s}
+.id:hover{transform:translateY(-2px)}
+.id[aria-pressed=true]{box-shadow:0 0 0 3px var(--plum),0 10px 20px -10px rgba(61,31,61,.5)}
+.id .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--plum);color:#fff6ea;padding:7px 14px 7px 14px}
+.id .hd b{font-family:Fredoka,sans-serif;font-size:15px;font-weight:700;letter-spacing:.04em}
+.id .hd span{font-size:13px;font-weight:700;opacity:.85}
+.id .slot{position:absolute;top:6px;left:50%;width:38px;height:7px;margin-left:-19px;border-radius:7px;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.id .bd{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:12px 14px 10px;background:linear-gradient(90deg,var(--c) 0 100px,#fffdf8 100px)}
+.id .ph{width:76px;height:88px;border-radius:10px;background:#fffdf8;border:2px solid #fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--plum) 18%,transparent);display:grid;place-items:center;overflow:hidden}
+.id .ph svg{width:84%;height:auto}
+.id .nm{font-family:Fredoka,sans-serif;font-size:22px;font-weight:600;line-height:1.1;display:block}
+.id .rl{display:block;font-size:13px;line-height:1.3;margin-top:2px}
+.id .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;margin-top:8px;font-size:13px;line-height:1.35}
+.id .kv i{font-style:normal;font-weight:800;opacity:.65}
+.id .kv em{font-style:normal;font-weight:700;white-space:nowrap}
+.id .ft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 14px 8px;border-top:1px dashed color-mix(in srgb,var(--plum) 22%,transparent)}
+.id .bar{height:20px;flex:1;max-width:150px;background:repeating-linear-gradient(90deg,var(--plum) 0 2px,transparent 2px 4px,var(--plum) 4px 5px,transparent 5px 8px,var(--plum) 8px 11px,transparent 11px 13px);opacity:.85}
+.id .sh2{font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--c);white-space:nowrap}
+.teamgrid .detail{margin-top:0}
+@media(min-width:901px){.teamgrid .detail{position:sticky;top:84px}}
 .detail{margin-top:22px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:28px;align-items:stretch;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px)}
-.portrait{position:relative;border-radius:20px;background:var(--c);display:grid;place-items:center;padding:24px 18px;min-height:240px}
+.portrait{position:relative;align-self:start;border-radius:20px;background:var(--c);display:grid;place-items:center;padding:24px 18px;min-height:240px}
 .portrait img{display:block;max-height:340px;max-width:78%;width:auto;height:auto;filter:drop-shadow(0 14px 14px rgba(61,31,61,.22))}
 .portrait .badge{position:absolute;left:12px;bottom:10px;width:clamp(56px,22%,84px)}
 .portrait .badge svg{width:100%;height:auto;display:block}
@@ -140,8 +152,9 @@ input[type=email],select{width:100%;font:inherit;font-size:16px;padding:12px 14p
 .ok{margin-top:12px;font-weight:600}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
-@media(max-width:900px){.ids{grid-template-columns:repeat(3,minmax(0,1fr))}.planner .grid,.hiring .grid{grid-template-columns:minmax(0,1fr)}.result{position:static}}
-@media(max-width:600px){.detail{grid-template-columns:minmax(0,1fr)}.ids{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}.roster button span{display:none}.scene{border-radius:20px}.portrait{min-height:200px}nav .links{width:100%;display:flex;gap:18px;overflow-x:auto;order:3}}
+@media(max-width:1100px){.teamgrid .detail{grid-template-columns:minmax(0,1fr)}.portrait img{max-height:260px}}
+@media(max-width:900px){.teamgrid{grid-template-columns:minmax(0,1fr)}.ids{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px;margin:0 -4px}.ids .id{flex:0 0 min(300px,82%);scroll-snap-align:start}.planner .grid,.hiring .grid{grid-template-columns:minmax(0,1fr)}.result{position:static}}
+@media(max-width:600px){.detail{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.roster button span{display:none}.scene{border-radius:20px}.portrait{min-height:200px}nav .links{width:100%;display:flex;gap:18px;overflow-x:auto;order:3}}
 </style>
 </head>
 <body>
@@ -208,8 +221,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-betw
 
 <section class="band team" id="team"><div class="wrap">
  <div class="head"><h2 data-i18n="nTeam">Meet the team</h2><p class="lede" data-i18n="teamLede">Cute outside, clinical inside. Tap a staff ID card to read their job description.</p></div>
- <div class="ids" id="ids"></div>
- <article class="detail" id="detail" aria-live="polite"></article>
+ <div class="teamgrid"><div class="ids" id="ids" role="group" aria-label="Staff ID cards"></div>
+ <article class="detail" id="detail" aria-live="polite"></article></div>
 </div></section>
 
 <section class="band planner" id="planner"><div class="wrap">
@@ -375,7 +388,12 @@ $('#am').onclick=()=>setShift('am');$('#pm').onclick=()=>setShift('pm');
 const tick=()=>{$('#now').textContent=new Date().toLocaleTimeString(lang==='zh'?'zh-CN':[],{hour:'2-digit',minute:'2-digit'})};setInterval(tick,15000);
 
 /* team */
-const ids=()=>{$('#ids').innerHTML=T.map(tr).map(t=>`<button class="id" data-id="${t.id}" style="--c:${t.c}" aria-pressed="false"><span class="lan"></span><span class="hole"></span>${ico(t.id)}<b>${t.name}</b><small>${t.role}</small></button>`).join('');
+const ids=()=>{const zh=lang==='zh',K=zh?['员工证','编号','班次','部门']:['Staff ID','No.','Shift','Dept'];
+ const sh=t=>t.am&&t.pm?'AM + PM':t.am?'AM':'PM';
+ $('#ids').innerHTML=T.map(tr).map((t,i)=>`<button class="id" data-id="${t.id}" style="--c:${t.c}" aria-pressed="false"><span class="hd"><b>CLOCKOUT</b><span>${K[0]}</span></span><span class="slot"></span>
+  <span class="bd"><span class="ph">${ico(t.id)}</span><span><span class="nm">${t.name}</span><span class="rl">${t.role}</span>
+  <span class="kv"><i>${K[1]}</i><em>CO-00${i+1}</em><i>${K[3]}</i><em>The Skin Office</em></span></span></span>
+  <span class="ft"><span class="bar" aria-hidden="true"></span><span class="sh2">${K[2]} ${sh(T[i])}</span></span></button>`).join('');
  document.querySelectorAll('.id').forEach(b=>b.onclick=()=>show(b.dataset.id))};
 function show(id,scroll){
  cur=id;const t=tr(by[id]),l=L();
