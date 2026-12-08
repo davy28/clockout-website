@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLOCKOUT Skin Office</title>
+<link rel="alternate" hreflang="en" href="https://davy28.github.io/clockout-website/?lang=en">
+<link rel="alternate" hreflang="zh-Hans" href="https://davy28.github.io/clockout-website/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://davy28.github.io/clockout-website/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a playful brand site with clinical product facts underneath
    IDEA The Skin Office: a tiny clay office on your vanity; products are staff with ID cards, you plan their shifts
@@ -21,8 +24,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fredoka,"Nunito Sans",system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
 h1{font-size:clamp(40px,6.4vw,76px)}
 h2{font-size:clamp(30px,4vw,46px)}
 h3{font-size:22px}
@@ -39,6 +42,10 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12
 .logo i{font-style:normal;display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--butter);box-shadow:inset -2px -2px 0 #e2b94c;margin-left:2px}
 nav a:not(.logo){text-decoration:none;font-weight:600;padding:8px 2px}
 nav a:not(.logo):hover{text-decoration:underline}
+.lang{border:1.5px solid var(--ink);background:none;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:800;font-size:15px}
+.lang:hover{background:var(--ink);color:var(--bg)}
+.tagzh{font-family:Fredoka,"Noto Sans SC",sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:600;margin-top:8px}
+:lang(zh) .lede{line-height:1.7}
 .hero .top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
 .hero .top>div:first-child{flex:1 1 420px}
 .hero .lede{margin-top:14px}
@@ -134,7 +141,7 @@ input[type=email],select{width:100%;font:inherit;font-size:16px;padding:12px 14p
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-between}
 @media(max-width:900px){.ids{grid-template-columns:repeat(3,minmax(0,1fr))}.planner .grid,.hiring .grid{grid-template-columns:minmax(0,1fr)}.result{position:static}}
-@media(max-width:600px){.detail{grid-template-columns:minmax(0,1fr)}.ids{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}.roster button span{display:none}.scene{border-radius:20px}.portrait{min-height:200px}nav .links{width:100%;display:flex;gap:18px;overflow-x:auto}}
+@media(max-width:600px){.detail{grid-template-columns:minmax(0,1fr)}.ids{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:minmax(0,1fr)}.roster button span{display:none}.scene{border-radius:20px}.portrait{min-height:200px}nav .links{width:100%;display:flex;gap:18px;overflow-x:auto;order:3}}
 </style>
 </head>
 <body>
@@ -157,21 +164,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-betw
  </defs>
 </svg>
 
-<nav><div class="wrap"><a class="logo" href="#top">CLOCKOUT<i></i></a><div class="links"><a href="#team">Meet the team</a> <a href="#planner">Shift planner</a> <a href="#sets">Sets</a> <a href="#hiring">Waitlist</a></div></div></nav>
+<nav><div class="wrap"><a class="logo" href="#top">CLOCKOUT<i></i></a><div class="links"><a href="#team" data-i18n="nTeam">Meet the team</a> <a href="#planner" data-i18n="nPlan">Shift planner</a> <a href="#sets" data-i18n="nSets">Sets</a> <a href="#hiring" data-i18n="nWait">Waitlist</a></div><button class="lang" id="lang" type="button"></button></div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
  <div class="top">
   <div>
-   <h1>Clock out. Glow on.</h1>
-   <p class="lede">Skincare for long days in 18°C aircon and commutes in the heat. Every product is a member of staff at The Skin Office, a tiny clay office on your vanity. You're the CEO.</p>
+   <h1 lang="en">Clock out. Glow on.</h1>
+   <p class="tagzh" id="tagzh" lang="zh-Hans" hidden>下了班，就该发光。</p>
+   <p class="lede" data-i18n="heroLede">Skincare for long days in 18°C aircon and commutes in the heat. Every product is a member of staff at The Skin Office, a tiny clay office on your vanity. You're the CEO.</p>
   </div>
   <div class="shift">
-   <div class="clock">Your time <b id="now">--:--</b></div>
-   <div class="seg" role="group" aria-label="Choose shift"><button id="am" aria-pressed="true">Morning shift</button><button id="pm" aria-pressed="false">Night shift</button></div>
+   <div class="clock"><span data-i18n="yourTime">Your time</span> <b id="now">--:--</b></div>
+   <div class="seg" role="group" aria-label="Choose shift" data-i18n-aria="chooseShift"><button id="am" aria-pressed="true" data-i18n="am">Morning shift</button><button id="pm" aria-pressed="false" data-i18n="pm">Night shift</button></div>
   </div>
  </div>
  <div class="scene" id="scene">
-  <svg viewBox="0 0 1000 430" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The Skin Office: Bubbly, Peachy, Dewy, Shady and Snooze standing on a vanity desk">
+  <svg viewBox="0 0 1000 430" preserveAspectRatio="xMidYMax meet" role="img" data-i18n-aria="sceneAria" aria-label="The Skin Office: Bubbly, Peachy, Dewy, Shady and Snooze standing on a vanity desk">
    <rect width="1000" height="430" fill="var(--wall)"/>
    <g transform="translate(70 40)">
     <rect width="240" height="170" rx="22" fill="#fff" opacity=".7"/>
@@ -186,7 +194,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-betw
     <rect x="14" y="14" width="142" height="54" rx="10" fill="#1d0f1d"/>
     <text id="sceneTime" x="85" y="52" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="30" fill="#f8e08e">08:00</text>
     <rect x="30" y="80" width="110" height="26" rx="8" fill="#5a3a5a"/><rect x="44" y="86" width="82" height="14" rx="4" fill="#1d0f1d"/>
-    <text x="85" y="140" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="var(--soft)">Punch clock</text>
+    <text x="85" y="140" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="15" fill="var(--soft)" data-i18n="punch">Punch clock</text>
    </g>
    <rect y="318" width="1000" height="112" fill="var(--desk)"/>
    <rect y="318" width="1000" height="10" fill="#fff" opacity=".25"/>
@@ -199,58 +207,58 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-betw
 </div></header>
 
 <section class="band team" id="team"><div class="wrap">
- <div class="head"><h2>Meet the team</h2><p class="lede">Cute outside, clinical inside. Tap a staff ID card to read their job description.</p></div>
+ <div class="head"><h2 data-i18n="nTeam">Meet the team</h2><p class="lede" data-i18n="teamLede">Cute outside, clinical inside. Tap a staff ID card to read their job description.</p></div>
  <div class="ids" id="ids"></div>
  <article class="detail" id="detail" aria-live="polite"></article>
 </div></section>
 
 <section class="band planner" id="planner"><div class="wrap">
- <div class="head"><h2>Plan your shift routine</h2><p class="lede">Four questions, then we roster your morning and night shifts.</p></div>
+ <div class="head"><h2 data-i18n="planH">Plan your shift routine</h2><p class="lede" data-i18n="planLede">Four questions, then we roster your morning and night shifts.</p></div>
  <div class="grid">
   <form id="quiz" onsubmit="return false" style="background:none;border:0;padding:0">
-   <fieldset><legend>Your skin by 4pm is usually…</legend><div class="chips" data-q="skin"></div></fieldset>
-   <fieldset><legend>What do you want to fix first?</legend><div class="chips" data-q="goal"></div></fieldset>
-   <fieldset><legend>Retinol so far</legend><div class="chips" data-q="ret"></div></fieldset>
-   <fieldset><legend>How much routine can you handle?</legend><div class="chips" data-q="size"></div></fieldset>
-   <button type="button" class="btn ghost" id="reset">Start over</button>
+   <fieldset><legend data-i18n="qSkin">Your skin by 4pm is usually…</legend><div class="chips" data-q="skin"></div></fieldset>
+   <fieldset><legend data-i18n="qGoal">What do you want to fix first?</legend><div class="chips" data-q="goal"></div></fieldset>
+   <fieldset><legend data-i18n="qRet">Retinol so far</legend><div class="chips" data-q="ret"></div></fieldset>
+   <fieldset><legend data-i18n="qSize">How much routine can you handle?</legend><div class="chips" data-q="size"></div></fieldset>
+   <button type="button" class="btn ghost" id="reset" data-i18n="reset">Start over</button>
   </form>
   <div class="result" id="result" aria-live="polite"></div>
  </div>
 </div></section>
 
 <section class="band sets" id="sets"><div class="wrap">
- <div class="head"><h2>Hire the whole team, or an intern first</h2><p class="lede">Proposed launch prices in ringgit.</p></div>
+ <div class="head"><h2 data-i18n="setsH">Hire the whole team, or an intern first</h2><p class="lede" data-i18n="setsLede">Proposed launch prices in ringgit.</p></div>
  <div class="cards">
-  <div class="set"><div><h3>Full Shift Set</h3><p>All five full sizes in a filing-drawer box, with a routine card inside.</p></div><span class="price">RM199</span><img class="lineup" src="img/lineup.webp" alt="3D mockup of all five CLOCKOUT products in a row" width="972" height="570"><p class="save" id="save"></p></div>
-  <div class="set"><div><h3>Intern Kit</h3><p>Four minis (cleanser, serum, gel-cream, SPF) in a pencil-case pouch, plus a staff keychain and a 7-day routine card.</p></div><span class="price">RM29</span><div class="minis" id="m2"></div><p class="save">A low-risk first week on the job</p></div>
+  <div class="set"><div><h3>Full Shift Set</h3><p data-i18n="fullP">All five full sizes in a filing-drawer box, with a routine card inside.</p></div><span class="price">RM199</span><img class="lineup" src="img/lineup.webp" alt="3D mockup of all five CLOCKOUT products in a row" data-i18n-alt="lineupAlt" width="972" height="570"><p class="save" id="save"></p></div>
+  <div class="set"><div><h3>Intern Kit</h3><p data-i18n="internP">Four minis (cleanser, serum, gel-cream, SPF) in a pencil-case pouch, plus a staff keychain and a 7-day routine card.</p></div><span class="price">RM29</span><div class="minis" id="m2"></div><p class="save" data-i18n="internSave">A low-risk first week on the job</p></div>
  </div>
 </div></section>
 
 <section class="band hiring" id="hiring"><div class="wrap grid">
  <div>
-  <h2>The Skin Office is hiring</h2>
-  <p class="lede" style="margin-top:12px">Five positions open. Offer letters go out in May 2027.</p>
+  <h2 data-i18n="hireH">The Skin Office is hiring</h2>
+  <p class="lede" style="margin-top:12px" data-i18n="hireLede">Five positions open. Offer letters go out in May 2027.</p>
   <div class="posts">
-   <div class="post"><b>Now interviewing</b>Head of Brightening. Strengths: organised, wears glasses, 5% niacinamide. Weakness: hates dull Mondays.</div>
-   <div class="post"><b>Now interviewing</b>Hydration Intern. Runs to the rescue every time the office aircon dries everyone out.</div>
-   <div class="post"><b>Now interviewing</b>Night Shift Lead. Sleepy-eyed, has a headlamp, does the renewal work so you don't do overtime.</div>
+   <div class="post" data-i18n="post1"><b>Now interviewing</b>Head of Brightening. Strengths: organised, wears glasses, 5% niacinamide. Weakness: hates dull Mondays.</div>
+   <div class="post" data-i18n="post2"><b>Now interviewing</b>Hydration Intern. Runs to the rescue every time the office aircon dries everyone out.</div>
+   <div class="post" data-i18n="post3"><b>Now interviewing</b>Night Shift Lead. Sleepy-eyed, has a headlamp, does the renewal work so you don't do overtime.</div>
   </div>
  </div>
  <form id="wl">
-  <h3>Join the waitlist</h3>
-  <p style="margin-top:8px;color:var(--soft)">Get first-day pricing and a free staff keychain.</p>
-  <label class="f" for="em">Work email (or any email)</label>
+  <h3 data-i18n="wlH">Join the waitlist</h3>
+  <p style="margin-top:8px;color:var(--soft)" data-i18n="wlP">Get first-day pricing and a free staff keychain.</p>
+  <label class="f" for="em" data-i18n="wlEm">Work email (or any email)</label>
   <input type="email" id="em" required placeholder="aisyah@example.com" autocomplete="email">
-  <label class="f" for="fav">Who would you hire first?</label>
+  <label class="f" for="fav" data-i18n="wlFav">Who would you hire first?</label>
   <select id="fav"></select>
-  <div class="row"><button class="btn" type="submit">Send my application</button></div>
+  <div class="row"><button class="btn" type="submit" data-i18n="wlBtn">Send my application</button></div>
   <p class="ok" id="ok" hidden></p>
  </form>
 </div></section>
 
 <footer class="band"><div class="wrap">
- <p><b>CLOCKOUT</b> · The Skin Office · Malaysia, launching May 2027</p>
- <p>Concept preview. Prices are proposed. Formulas and claims are pending OEM, NPRA notification and testing.</p>
+ <p data-i18n="foot1"><b>CLOCKOUT</b> · The Skin Office · Malaysia, launching May 2027</p>
+ <p data-i18n="foot2">Concept preview. Prices are proposed. Formulas and claims are pending OEM, NPRA notification and testing.</p>
 </div></footer>
 
 <script>
@@ -258,28 +266,101 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 30px;justify-content:space-betw
 const T=[
  {id:'bubs',name:'Bubbly',role:'Facilities, cleaning crew',prod:'Log Off Amino Gentle Cleanser',short:'Cleanser',size:'100 ml',rm:39,c:'var(--cream)',x:110,
   line:"Logs off the day's sunscreen, sweat and makeup. Leaves skin soft, not squeaky.",bio:'A foamy cloud who clears the desk at the end of the day. Gentle, a bit fussy about pH.',
-  act:'Amino-acid surfactants, centella, pH about 5.5',does:'Gently cleanses, removes sunscreen and light makeup, leaves skin feeling soft, not tight',for:'All skin types',use:'AM + PM. Massage on wet skin, rinse.',pack:'Soft tube or pump, cream',am:1,pm:1},
+  act:'Amino-acid surfactants, centella, pH about 5.5',does:'Gently cleanses, removes sunscreen and light makeup, leaves skin feeling soft, not tight',for:'All skin types',use:'AM + PM. Massage on wet skin, rinse.',pack:'Soft tube or pump, cream',am:1,pm:1,
+  zh:{role:'后勤部，清洁组',short:'洁面乳',line:'把一整天的防晒、汗水和妆容统统“登出”。洗后柔软，不会紧绷干涩。',bio:'一朵泡泡云，每天下班负责把桌面清理干净。性格温柔，对 pH 值有点讲究。',
+   act:'氨基酸表面活性剂、积雪草，pH 约 5.5',does:'温和清洁，卸除防晒和淡妆，洗后柔软不紧绷',for:'所有肤质',use:'早晚使用。在湿润的脸上按摩，再冲洗干净。',pack:'软管或按压瓶，乳霜质地'}},
  {id:'nia',name:'Peachy',role:'Head of Brightening',prod:'Morning Shift Brightening Serum',short:'Serum',size:'30 ml',rm:55,c:'var(--peach)',x:300,
   line:'5% niacinamide + 2% tranexamic acid for a visibly more even tone.',bio:'Pearl-toned, organised, wears glasses. Hates dark spots the way managers hate unanswered emails.',
-  act:'Niacinamide 5%, tranexamic acid 2%, alpha-arbutin 1%',does:'Visibly evens tone, reduces the look of dullness and dark spots',for:'Normal, oily, combination. Not for very reactive skin.',use:'AM + PM, 2 to 3 drops after cleansing. SPF by day.',pack:'Frosted dropper bottle, peach',am:2,pm:2},
+  act:'Niacinamide 5%, tranexamic acid 2%, alpha-arbutin 1%',does:'Visibly evens tone, reduces the look of dullness and dark spots',for:'Normal, oily, combination. Not for very reactive skin.',use:'AM + PM, 2 to 3 drops after cleansing. SPF by day.',pack:'Frosted dropper bottle, peach',am:2,pm:2,
+  zh:{role:'提亮部主管',short:'精华',line:'5% 烟酰胺 + 2% 传明酸，让肤色看起来更均匀。',bio:'珍珠色调，做事有条理，戴着眼镜。她讨厌暗斑，就像主管讨厌没人回复的邮件。',
+   act:'烟酰胺 5%、传明酸 2%、α-熊果苷 1%',does:'让肤色看起来更均匀，改善暗沉和暗斑的外观',for:'中性、油性、混合性肌肤。不适合非常敏感的肌肤。',use:'早晚使用，洁面后取 2 至 3 滴。白天记得防晒。',pack:'磨砂滴管瓶，蜜桃色'}},
  {id:'hyla',name:'Dewy',role:'Hydration Intern',prod:'Aircon Rescue Barrier Gel-Cream',short:'Gel-cream',size:'50 g',rm:49,c:'var(--mint)',x:500,
   line:'8 hours in 18°C aircon? Dewy brings the water back.',bio:'A water droplet who runs to the rescue every time the office aircon dries everyone out.',
-  act:'Ceramide complex, multi-weight hyaluronic acid, panthenol',does:'Hydrates and helps support the skin barrier. A light gel for humid weather.',for:'All, especially dehydrated-but-oily skin',use:'AM + PM, after serum.',pack:'Airless jar, mint',am:3,pm:3},
+  act:'Ceramide complex, multi-weight hyaluronic acid, panthenol',does:'Hydrates and helps support the skin barrier. A light gel for humid weather.',for:'All, especially dehydrated-but-oily skin',use:'AM + PM, after serum.',pack:'Airless jar, mint',am:3,pm:3,
+  zh:{role:'保湿部实习生',short:'凝霜',line:'在 18°C 冷气房待了 8 小时？Dewy 帮你把水分找回来。',bio:'一颗小水滴。每次办公室冷气把大家吹得干巴巴，她总是第一个冲去救援。',
+   act:'神经酰胺复合物、多分子量透明质酸、泛醇',does:'补水保湿，帮助维护皮肤屏障。质地轻盈，适合潮湿天气。',for:'所有肤质，尤其是外油内干的肌肤',use:'早晚使用，在精华之后。',pack:'真空罐，薄荷绿'}},
  {id:'sol',name:'Shady',role:'Security',prod:'Commute Shield Daily Sunscreen SPF50+ PA++++',short:'SPF50+',size:'50 ml',rm:45,c:'var(--butter)',x:700,
   line:'On guard from the LRT platform to the office door. No white cast.',bio:'Round, sunny, on duty from 8am. Stops UV at the door and leaves no white cast behind.',
-  act:'ASEAN-approved UV filters (final list from the OEM)',does:'Helps protect from UVA and UVB, no white cast, sits under makeup',for:'All skin types',use:'Last AM step, 2 finger-lengths. Reapply every 2 hours outdoors.',pack:'Squeeze tube, butter',am:4,pm:0},
+  act:'ASEAN-approved UV filters (final list from the OEM)',does:'Helps protect from UVA and UVB, no white cast, sits under makeup',for:'All skin types',use:'Last AM step, 2 finger-lengths. Reapply every 2 hours outdoors.',pack:'Squeeze tube, butter',am:4,pm:0,
+  zh:{role:'保安部',short:'防晒 SPF50+',line:'从 LRT 月台一路守到办公室门口。不泛白。',bio:'圆滚滚、阳光满满，早上 8 点准时上岗。把紫外线挡在门外，也不留下白印。',
+   act:'东盟认可的防晒剂（最终成分以 OEM 为准）',does:'帮助抵御 UVA 和 UVB，不泛白，可作妆前打底',for:'所有肤质',use:'早上最后一步，用量约两个指节长。户外每 2 小时补涂一次。',pack:'挤压软管，奶油黄'}},
  {id:'reti',name:'Snooze',role:'Night Shift Lead',prod:'Overtime Night Renewal Serum',short:'Retinol',size:'30 ml',rm:65,c:'var(--lilac)',x:890,
   line:"Your first retinol. Snooze does the night shift so you don't have to.",bio:"Sleepy-eyed with a headlamp. Does the renewal work while you sleep, so you don't do overtime.",
-  act:'Encapsulated retinol about 0.1%, peptides',does:'Visibly smooths texture and the look of fine lines',for:'Retinol beginners. Not during pregnancy or breastfeeding.',use:'PM only, 2 to 3 nights a week at first. SPF the next day.',pack:'Opaque airless pump, lilac',am:0,pm:2}
+  act:'Encapsulated retinol about 0.1%, peptides',does:'Visibly smooths texture and the look of fine lines',for:'Retinol beginners. Not during pregnancy or breastfeeding.',use:'PM only, 2 to 3 nights a week at first. SPF the next day.',pack:'Opaque airless pump, lilac',am:0,pm:2,
+  zh:{role:'夜班组长',short:'A 醇',line:'你的第一支 A 醇。Snooze 替你值夜班，你就不用熬。',bio:'睡眼惺忪，头上戴着头灯。你睡觉时她在做焕肤工作，你就不用加班。',
+   act:'包裹型 A 醇约 0.1%、胜肽',does:'让肌理看起来更平滑，淡化细纹的外观',for:'A 醇新手。怀孕或哺乳期间请勿使用。',use:'仅限晚上，开始时每周 2 至 3 晚。隔天记得防晒。',pack:'不透光真空按压瓶，薰衣草紫'}}
 ];
+
+/* language: English default, Simplified Chinese on ?lang=zh, a saved choice, or a Chinese browser */
+const ZH={
+ nTeam:'认识团队',nPlan:'排班规划',nSets:'套装',nWait:'候补名单',
+ heroLede:'专为每天待在 18°C 冷气房、又要顶着大太阳通勤的你而设计。每一件产品都是 The Skin Office 的员工，这是一间开在你梳妆台上的迷你黏土办公室。你就是 CEO。',
+ yourTime:'现在时间',am:'早班',pm:'夜班',chooseShift:'选择班次',punch:'打卡机',
+ sceneAria:'The Skin Office：Bubbly、Peachy、Dewy、Shady 和 Snooze 站在梳妆台上',
+ teamLede:'外表可爱，内在专业。点一下员工证，看看每位员工的职务说明。',
+ planH:'规划你的护肤班表',planLede:'回答四个问题，我们帮你排好早班和夜班。',
+ qSkin:'到了下午 4 点，你的皮肤通常…',qGoal:'你最想先解决什么问题？',qRet:'你用 A 醇的经验',qSize:'你能接受几个步骤？',reset:'重新开始',
+ setsH:'雇用整个团队，或先请个实习生',setsLede:'建议上市价格，以令吉（RM）计。',
+ fullP:'五款正装，装在文件抽屉造型的礼盒里，附护肤步骤卡。',lineupAlt:'CLOCKOUT 五款产品并排的 3D 样品图',
+ internP:'四款迷你装（洁面乳、精华、凝霜、防晒），装在铅笔袋造型的小包里，另附员工钥匙扣和 7 天护肤卡。',internSave:'零风险的上班第一周',
+ hireH:'The Skin Office 正在招聘',hireLede:'五个职位开放中，2027 年 5 月发出录取通知。',
+ post1:'<b>面试中</b>提亮部主管。优点：有条理、戴眼镜、含 5% 烟酰胺。缺点：讨厌暗沉的星期一。',
+ post2:'<b>面试中</b>保湿部实习生。每次办公室冷气把大家吹得干巴巴，她总是第一个冲去救援。',
+ post3:'<b>面试中</b>夜班组长。睡眼惺忪，戴着头灯，替你做焕肤工作，你就不用加班。',
+ wlH:'加入候补名单',wlP:'抢先享有首发价，还送员工钥匙扣一个。',wlEm:'工作邮箱（或任何邮箱）',wlFav:'你会先雇用谁？',wlBtn:'提交我的申请',
+ foot1:'<b>CLOCKOUT</b> · The Skin Office · 马来西亚，2027 年 5 月上市',
+ foot2:'概念预览。价格为建议价。配方与功效宣称有待 OEM、NPRA 备案及测试确认。'
+};
+const S={
+ en:{handAm:'Morning shift handover: ',handPm:'Night shift handover: ',turns:'. Peachy and Snooze take turns, never the same night.',
+  nm:t=>`${t.name} (${t.short})`,sep:' → ',end:'.',
+  th:['Key actives','Does','For','Shift','Pack','Size and price'],idBox:', in a staff ID card box',alt:t=>`3D mockup of the ${t.prod} pack`,cap:'3D mockup',
+  patch:'Patch test on a small area first. Stop use if irritation occurs.',
+  Q:{skin:['Shiny','Shiny T-zone, tight cheeks','Tight and dry','Red or easily irritated'],goal:['Dull, uneven tone','Aircon dryness','Texture, first fine lines','Just the basics'],ret:['Never tried','Used it before','Pregnant or breastfeeding'],size:['3 steps, I\'m tired','Full routine']},
+  nCover:'Peachy works mornings and covers the nights Snooze is off.',nReti:'Start Snooze 2 to 3 nights a week and never skip Shady the next morning.',
+  nNoNia:'Peachy is not for very reactive skin, so she sits this one out. Patch test everything first.',nPreg:'Snooze stays off the roster during pregnancy and breastfeeding.',
+  nHydra:'Dewy works both shifts. Keep her at your desk for the 3pm aircon slump.',
+  setAll:n=>`All five are on your roster, so the Full Shift Set at RM199 saves RM${n}.`,setNo:'Not sure yet? The Intern Kit (RM29) has four minis for a first week.',
+  rH:'Your shift roster',rSum:(n,a,p)=>`${n} staff, ${a} steps in the morning and ${p} at night.`,step:i=>`Step ${i}`,cost:'Hiring cost',copy:'Copy my roster',copied:'Copied.',blocked:'Copy was blocked here.',
+  copyTxt:(a,p,s)=>`My CLOCKOUT shift roster\nMorning: ${a}\nNight: ${p}\nTotal: RM${s}`,copySep:' > ',
+  save:(n,f)=>`Saves RM${n} against buying all five (RM${f})`,opt:t=>`${t.name}, ${t.role}`,
+  ok:t=>`Application received in this preview. ${t.name} will be expecting you. The real waitlist opens with the store, so nothing has been sent yet.`,
+  btn:'中文',btnLang:'zh-Hans',btnAria:'切换到中文'},
+ zh:{handAm:'早班交接：',handPm:'夜班交接：',turns:'。Peachy 和 Snooze 轮流上班，不会排在同一晚。',
+  nm:t=>`${t.name}（${t.short}）`,sep:' → ',end:'。',
+  th:['主要成分','功效','适合','用法','包装','容量与价格'],idBox:'，装在员工证造型的盒子里',alt:t=>`${t.prod} 包装的 3D 样品图`,cap:'3D 样品图',
+  patch:'请先在小范围皮肤上做测试。如有刺激，请停止使用。',
+  Q:{skin:['整脸油光','T 区油、两颊紧绷','紧绷干燥','容易泛红或敏感'],goal:['暗沉、肤色不均','冷气房干燥','粗糙、初现细纹','基础护理就好'],ret:['从没用过','以前用过','怀孕或哺乳中'],size:['3 步就好，我好累','完整护肤']},
+  nCover:'Peachy 上早班，也会在 Snooze 休息的晚上代班。',nReti:'Snooze 先从每周 2 至 3 晚开始，隔天早上千万别让 Shady 缺席。',
+  nNoNia:'Peachy 不适合非常敏感的肌肤，所以这次她先休息。所有产品请先做皮肤测试。',nPreg:'怀孕和哺乳期间，Snooze 不排班。',
+  nHydra:'Dewy 早晚两班都上。把她放在办公桌上，对付下午 3 点的冷气干燥。',
+  setAll:n=>`五位员工都在你的班表上，选 Full Shift Set 只要 RM199，省下 RM${n}。`,setNo:'还没决定？Intern Kit（RM29）有四款迷你装，适合第一周试用。',
+  rH:'你的护肤班表',rSum:(n,a,p)=>`共 ${n} 位员工，早上 ${a} 步，晚上 ${p} 步。`,step:i=>`第 ${i} 步`,cost:'雇用费用',copy:'复制我的班表',copied:'已复制。',blocked:'这里无法复制。',
+  copyTxt:(a,p,s)=>`我的 CLOCKOUT 护肤班表\n早班：${a}\n夜班：${p}\n合计：RM${s}`,copySep:' > ',
+  save:(n,f)=>`比分开购买五件（RM${f}）省 RM${n}`,opt:t=>`${t.name}，${t.role}`,
+  ok:t=>`已在预览中收到你的申请。${t.name} 正等着你。正式的候补名单会随商店一起开放，所以目前还没有发送任何资料。`,
+  btn:'English',btnLang:'en',btnAria:'Switch to English'}
+};
+const QV={skin:['oily','combo','dry','reactive'],goal:['tone','hydra','lines','basics'],ret:['new','some','preg'],size:['lean','full']};
+let lang='en';
+{const u=new URLSearchParams(location.search).get('lang');let saved=null;try{saved=localStorage.getItem('clockout-lang')}catch(e){}
+ lang=u==='zh'||u==='en'?u:saved==='zh'||saved==='en'?saved:(/^zh/i.test(navigator.language||'')?'zh':'en')}
+const L=()=>S[lang];
+const tr=t=>lang==='zh'?{...t,...t.zh}:t;
+const EN={},ENA={},ENALT={};
+document.querySelectorAll('[data-i18n]').forEach(e=>EN[e.dataset.i18n]??=e.innerHTML);
+document.querySelectorAll('[data-i18n-aria]').forEach(e=>ENA[e.dataset.i18nAria]=e.getAttribute('aria-label'));
+document.querySelectorAll('[data-i18n-alt]').forEach(e=>ENALT[e.dataset.i18nAlt]=e.getAttribute('alt'));
+
 const by=Object.fromEntries(T.map(t=>[t.id,t]));
 const ico=(id,w)=>`<svg viewBox="0 0 100 122" ${w?`width="${w}"`:''} aria-hidden="true"><use href="#c-${id}"/></svg>`;
 const $=s=>document.querySelector(s);
-let shift='am';
+let shift='am',cur='nia';
 
 /* scene and roster */
 $('#cast').innerHTML=T.map((t,i)=>`<g transform="translate(${t.x-85} 120) scale(1.7)"><g class="ch" data-id="${t.id}" style="animation-delay:${-i*.5}s"><use href="#c-${t.id}"/></g></g>`).join('');
-$('#roster').innerHTML=T.map(t=>`<button data-id="${t.id}"><b>${t.name}</b><span>${t.short}</span></button>`).join('');
+const roster=()=>{$('#roster').innerHTML=T.map(tr).map(t=>`<button data-id="${t.id}"><b>${t.name}</b><span>${t.short}</span></button>`).join('');
+ document.querySelectorAll('#roster button').forEach(e=>e.addEventListener('click',()=>show(e.dataset.id,true)))};
 const shiftOrder=s=>T.filter(t=>t[s]).sort((a,b)=>a[s]-b[s]);
 function setShift(s){
  shift=s;
@@ -287,52 +368,45 @@ function setShift(s){
  $('#scene').classList.toggle('isnight',s==='pm');
  $('#sceneTime').textContent=s==='am'?'08:00':'22:30';
  document.querySelectorAll('.ch,#roster button').forEach(e=>{const on=!!by[e.dataset.id][s];e.classList.toggle('off',!on);e.classList.toggle('on',on)});
- const list=shiftOrder(s);
- $('#handover').innerHTML=(s==='am'?'Morning shift handover: ':'Night shift handover: ')+list.map(t=>`<span>${t.name} (${t.short})</span>`).join(' → ')+(s==='pm'?'. Peachy and Snooze take turns, never the same night.':'.');
+ const list=shiftOrder(s).map(tr),l=L();
+ $('#handover').innerHTML=(s==='am'?l.handAm:l.handPm)+list.map(t=>`<span>${l.nm(t)}</span>`).join(l.sep)+(s==='pm'?l.turns:l.end);
 }
 $('#am').onclick=()=>setShift('am');$('#pm').onclick=()=>setShift('pm');
-const h=new Date().getHours();setShift(h>=6&&h<18?'am':'pm');
-const tick=()=>{$('#now').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,15000);
+const tick=()=>{$('#now').textContent=new Date().toLocaleTimeString(lang==='zh'?'zh-CN':[],{hour:'2-digit',minute:'2-digit'})};setInterval(tick,15000);
 
 /* team */
-$('#ids').innerHTML=T.map(t=>`<button class="id" data-id="${t.id}" style="--c:${t.c}" aria-pressed="false"><span class="lan"></span><span class="hole"></span>${ico(t.id)}<b>${t.name}</b><small>${t.role}</small></button>`).join('');
+const ids=()=>{$('#ids').innerHTML=T.map(tr).map(t=>`<button class="id" data-id="${t.id}" style="--c:${t.c}" aria-pressed="false"><span class="lan"></span><span class="hole"></span>${ico(t.id)}<b>${t.name}</b><small>${t.role}</small></button>`).join('');
+ document.querySelectorAll('.id').forEach(b=>b.onclick=()=>show(b.dataset.id))};
 function show(id,scroll){
- const t=by[id];
+ cur=id;const t=tr(by[id]),l=L();
  document.querySelectorAll('.id').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
  $('#detail').style.setProperty('--c',t.c);
- $('#detail').innerHTML=`<div class="portrait"><img src="img/${t.id}.webp" alt="3D mockup of the ${t.prod} pack"><span class="badge">${ico(t.id)}</span><span class="cap">3D mockup</span></div><div>
-  <h3 style="font-size:clamp(26px,3vw,34px)">${t.prod}</h3>
+ $('#detail').innerHTML=`<div class="portrait"><img src="img/${t.id}.webp" alt="${l.alt(t)}"><span class="badge">${ico(t.id)}</span><span class="cap">${l.cap}</span></div><div>
+  <h3 style="font-size:clamp(26px,3vw,34px)" lang="en">${t.prod}</h3>
   <p class="role">${t.name} · ${t.role}</p>
   <p class="line">“${t.line}”</p>
   <p style="margin-bottom:14px;color:var(--soft)">${t.bio}</p>
   <table class="spec"><tbody>
-   <tr><th>Key actives</th><td>${t.act}</td></tr>
-   <tr><th>Does</th><td>${t.does}</td></tr>
-   <tr><th>For</th><td>${t.for}</td></tr>
-   <tr><th>Shift</th><td>${t.use}</td></tr>
-   <tr><th>Pack</th><td>${t.pack}, in a staff ID card box</td></tr>
-   <tr><th>Size and price</th><td><span class="price">RM${t.rm}</span> · ${t.size}</td></tr>
+   <tr><th>${l.th[0]}</th><td>${t.act}</td></tr>
+   <tr><th>${l.th[1]}</th><td>${t.does}</td></tr>
+   <tr><th>${l.th[2]}</th><td>${t.for}</td></tr>
+   <tr><th>${l.th[3]}</th><td>${t.use}</td></tr>
+   <tr><th>${l.th[4]}</th><td>${t.pack}${l.idBox}</td></tr>
+   <tr><th>${l.th[5]}</th><td><span class="price">RM${t.rm}</span> · ${t.size}</td></tr>
   </tbody></table>
-  <p style="margin-top:12px;font-size:14px;color:var(--soft)">Patch test on a small area first. Stop use if irritation occurs.</p></div>`;
+  <p style="margin-top:12px;font-size:14px;color:var(--soft)">${l.patch}</p></div>`;
  if(scroll)$('#team').scrollIntoView();
 }
-document.querySelectorAll('.id').forEach(b=>b.onclick=()=>show(b.dataset.id));
-document.querySelectorAll('.ch,#roster button').forEach(e=>e.addEventListener('click',()=>show(e.dataset.id,true)));
-show('nia');
+document.querySelectorAll('.ch').forEach(e=>e.addEventListener('click',()=>show(e.dataset.id,true)));
 
 /* planner */
-const Q={
- skin:[['oily','Shiny'],['combo','Shiny T-zone, tight cheeks'],['dry','Tight and dry'],['reactive','Red or easily irritated']],
- goal:[['tone','Dull, uneven tone'],['hydra','Aircon dryness'],['lines','Texture, first fine lines'],['basics','Just the basics']],
- ret:[['new','Never tried'],['some','Used it before'],['preg','Pregnant or breastfeeding']],
- size:[['lean','3 steps, I\'m tired'],['full','Full routine']]
-};
 const D={skin:'combo',goal:'tone',ret:'new',size:'full'};
 let A={...D};
-document.querySelectorAll('.chips').forEach(c=>{const q=c.dataset.q;c.innerHTML=Q[q].map(([v,l])=>`<label><input type="radio" name="${q}" id="${q}-${v}" value="${v}"><span>${l}</span></label>`).join('');
- c.addEventListener('change',e=>{A[q]=e.target.value;plan()})});
+const chips=()=>document.querySelectorAll('.chips').forEach(c=>{const q=c.dataset.q;c.innerHTML=QV[q].map((v,i)=>`<label><input type="radio" name="${q}" id="${q}-${v}" value="${v}"><span>${L().Q[q][i]}</span></label>`).join('')});
+document.querySelectorAll('.chips').forEach(c=>c.addEventListener('change',e=>{A[c.dataset.q]=e.target.value;plan()}));
 function sync(){for(const q in A){const i=document.getElementById(q+'-'+A[q]);if(i)i.checked=true}}
 function plan(){
+ const l=L();
  const noNia=A.skin==='reactive',noReti=A.ret==='preg';
  const wantNia=!noNia&&(A.goal==='tone'||A.size==='full');
  const wantReti=!noReti&&(A.goal==='lines'||(A.size==='full'&&A.goal!=='hydra'&&A.skin!=='reactive'));
@@ -343,39 +417,57 @@ function plan(){
  pm.push('hyla');
  if(A.size==='lean'){am=am.filter(x=>x!=='hyla'||A.goal==='hydra'||A.skin==='dry');if(am.length>3)am=am.filter(x=>x!=='hyla')}
  const notes=[];
- if(wantReti&&wantNia)notes.push('Peachy works mornings and covers the nights Snooze is off.');
- if(wantReti)notes.push('Start Snooze 2 to 3 nights a week and never skip Shady the next morning.');
- if(noNia)notes.push('Peachy is not for very reactive skin, so she sits this one out. Patch test everything first.');
- if(noReti)notes.push('Snooze stays off the roster during pregnancy and breastfeeding.');
- if(A.goal==='hydra')notes.push('Dewy works both shifts. Keep her at your desk for the 3pm aircon slump.');
+ if(wantReti&&wantNia)notes.push(l.nCover);
+ if(wantReti)notes.push(l.nReti);
+ if(noNia)notes.push(l.nNoNia);
+ if(noReti)notes.push(l.nPreg);
+ if(A.goal==='hydra')notes.push(l.nHydra);
  const team=[...new Set([...am,...pm])];
  const sum=team.reduce((s,id)=>s+by[id].rm,0);
- const set=team.length===5?`All five are on your roster, so the Full Shift Set at RM199 saves RM${sum-199}.`:'Not sure yet? The Intern Kit (RM29) has four minis for a first week.';
- const li=(id,i)=>{const t=by[id];return `<li style="--c:${t.c}">${ico(id)}<div><b>${t.name}</b> · ${t.short}<small>${t.prod}</small></div><span class="n">Step ${i+1}</span></li>`};
- $('#result').innerHTML=`<h3>Your shift roster</h3><p style="color:var(--soft)">${team.length} staff, ${am.length} steps in the morning and ${pm.length} at night.</p>
-  <div class="sh"><h4><i></i>Morning shift</h4><ol class="steps">${am.map(li).join('')}</ol></div>
-  <div class="sh pm"><h4><i></i>Night shift</h4><ol class="steps">${pm.map(li).join('')}</ol></div>
+ const set=team.length===5?l.setAll(sum-199):l.setNo;
+ const li=(id,i)=>{const t=tr(by[id]);return `<li style="--c:${t.c}">${ico(id)}<div><b>${t.name}</b> · ${t.short}<small lang="en">${t.prod}</small></div><span class="n">${l.step(i+1)}</span></li>`};
+ $('#result').innerHTML=`<h3>${l.rH}</h3><p style="color:var(--soft)">${l.rSum(team.length,am.length,pm.length)}</p>
+  <div class="sh"><h4><i></i>${lang==='zh'?ZH.am:EN.am}</h4><ol class="steps">${am.map(li).join('')}</ol></div>
+  <div class="sh pm"><h4><i></i>${lang==='zh'?ZH.pm:EN.pm}</h4><ol class="steps">${pm.map(li).join('')}</ol></div>
   ${notes.length?`<div class="note">${notes.join(' ')}</div>`:''}
-  <div class="total"><b>Hiring cost</b><span class="price">RM${sum}</span></div>
+  <div class="total"><b>${l.cost}</b><span class="price">RM${sum}</span></div>
   <p style="margin-top:6px">${set}</p>
-  <div class="row"><button class="btn" id="copy" type="button">Copy my roster</button><span id="cp" style="font-size:14px;color:var(--soft)"></span></div>`;
- $('#copy').onclick=async()=>{const txt=`My CLOCKOUT shift roster\nMorning: ${am.map(i=>by[i].name+' ('+by[i].short+')').join(' > ')}\nNight: ${pm.map(i=>by[i].name+' ('+by[i].short+')').join(' > ')}\nTotal: RM${sum}`;
-  try{await navigator.clipboard.writeText(txt);$('#cp').textContent='Copied.'}catch(e){$('#cp').textContent='Copy was blocked here.'}};
+  <div class="row"><button class="btn" id="copy" type="button">${l.copy}</button><span id="cp" style="font-size:14px;color:var(--soft)"></span></div>`;
+ const fmt=ids=>ids.map(i=>l.nm(tr(by[i]))).join(l.copySep);
+ $('#copy').onclick=async()=>{const txt=l.copyTxt(fmt(am),fmt(pm),sum);
+  try{await navigator.clipboard.writeText(txt);$('#cp').textContent=l.copied}catch(e){$('#cp').textContent=l.blocked}};
  try{localStorage.setItem('clockout-quiz',JSON.stringify(A))}catch(e){}
 }
 try{const s=JSON.parse(localStorage.getItem('clockout-quiz')||'null');if(s)A={...D,...s}}catch(e){}
-sync();plan();
 $('#reset').onclick=()=>{A={...D};sync();plan()};
 
 /* sets */
 $('#m2').innerHTML=['bubs','nia','hyla','sol'].map(id=>ico(id)).join('');
 const full=T.reduce((s,t)=>s+t.rm,0);
-$('#save').textContent=`Saves RM${full-199} against buying all five (RM${full})`;
 
 /* waitlist */
-$('#fav').innerHTML=T.map(t=>`<option value="${t.id}">${t.name}, ${t.role}</option>`).join('');
-$('#wl').addEventListener('submit',e=>{e.preventDefault();const t=by[$('#fav').value];const ok=$('#ok');ok.hidden=false;
- ok.textContent=`Application received in this preview. ${t.name} will be expecting you. The real waitlist opens with the store, so nothing has been sent yet.`});
+$('#wl').addEventListener('submit',e=>{e.preventDefault();const t=by[$('#fav').value];const ok=$('#ok');ok.hidden=false;ok.textContent=L().ok(tr(t))});
+
+/* apply a language to the whole page */
+function setLang(x,save){
+ lang=x;const zh=x==='zh',l=L();
+ document.documentElement.lang=zh?'zh-Hans':'en';
+ document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;e.innerHTML=zh&&ZH[k]?ZH[k]:EN[k]});
+ document.querySelectorAll('[data-i18n-aria]').forEach(e=>{const k=e.dataset.i18nAria;e.setAttribute('aria-label',zh&&ZH[k]?ZH[k]:ENA[k])});
+ document.querySelectorAll('[data-i18n-alt]').forEach(e=>{const k=e.dataset.i18nAlt;e.setAttribute('alt',zh&&ZH[k]?ZH[k]:ENALT[k])});
+ $('#tagzh').hidden=!zh;
+ const b=$('#lang');b.textContent=l.btn;b.lang=l.btnLang;b.setAttribute('aria-label',l.btnAria);
+ roster();ids();setShift(shift);show(cur);
+ chips();sync();plan();
+ $('#save').textContent=l.save(full-199,full);
+ const fv=$('#fav').value;$('#fav').innerHTML=T.map(tr).map(t=>`<option value="${t.id}">${l.opt(t)}</option>`).join('');if(fv)$('#fav').value=fv;
+ $('#ok').hidden=true;tick();
+ if(save){try{localStorage.setItem('clockout-lang',x)}catch(e){}
+  const u=new URL(location.href);u.searchParams.set('lang',x);history.replaceState(null,'',u)}
+}
+$('#lang').onclick=()=>setLang(lang==='zh'?'en':'zh',true);
+const h=new Date().getHours();shift=h>=6&&h<18?'am':'pm';
+setLang(lang,false);
 }
 </script>
 </body>
